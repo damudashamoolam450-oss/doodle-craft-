@@ -1,108 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DoodleCraft - AI Whiteboard Animation</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    body {
-      background-color: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: white;
-      padding: 4rem 1.5rem;
-      text-align: center;
-    }
-    header h1 {
-      font-size: 2.8rem;
-      margin-bottom: 0.5rem;
-      letter-spacing: 1px;
-    }
-    header p {
-      font-size: 1.15rem;
-      max-width: 600px;
-      margin: 0 auto 1.5rem auto;
-      opacity: 0.9;
-    }
-    .btn {
-      display: inline-block;
-      background-color: #ffffff;
-      color: #2563eb;
-      padding: 0.8rem 1.8rem;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .container {
-      max-width: 900px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-      text-align: center;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .card {
-      background: white;
-      padding: 1.8rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    }
-    .card h3 {
-      color: #2563eb;
-      margin-bottom: 0.5rem;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      background-color: #1e293b;
-      color: #94a3b8;
-      margin-top: 4rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoodleCraft - AI Whiteboard & Drawing Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            opacity: 0.9;
+        }
+        .generator-box {
+            max-width: 700px;
+            margin: -30px auto 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .generator-box h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: #4f46e5;
+        }
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #4338ca;
+        }
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        #result-area {
+            margin-top: 25px;
+            display: none;
+        }
+        #generated-img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            margin-bottom: 15px;
+        }
+        .download-btn {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .loader {
+            display: none;
+            margin: 20px auto;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+        .features {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            color: #cbd5e1;
+            margin-top: 50px;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>DoodleCraft</h1>
-    <p>Bring your ideas to life with creative AI Whiteboard Animations & Visual Storytelling.</p>
-    <a href="#work" class="btn">Explore Our Work</a>
-  </header>
+    <header>
+        <h1>DoodleCraft</h1>
+        <p>Bring your ideas to life with creative AI Whiteboard Animations & Visual Storytelling.</p>
+    </header>
 
-  <div class="container" id="work">
-    <h2>What We Create</h2>
-    <div class="features">
-      <div class="card">
-        <h3>AI Whiteboard Videos</h3>
-        <p>Engaging hand-drawn style animations crafted with modern AI tools.</p>
-      </div>
-      <div class="card">
-        <h3>Explainer Stories</h3>
-        <p>Simple and clear visual stories for education, business, and social media.</p>
-      </div>
-      <div class="card">
-        <h3>Custom Designs</h3>
-        <p>Unique characters, voiceovers, and smooth transitions tailored for you.</p>
-      </div>
+    <div class="generator-box">
+        <h2>Create Your AI Drawing</h2>
+        <div class="input-group">
+            <input type="text" id="promptInput" placeholder="Describe what you want to draw (e.g., a cute cat riding a bicycle)..." />
+            <select id="styleSelect">
+                <option value="whiteboard sketch drawing, black ink on white background, minimalist doodle art">Whiteboard Sketch (Black & White)</option>
+                <option value="colorful hand-drawn pencil sketch illustration, vibrant doodle art">Colorful Hand-Drawn Doodle</option>
+                <option value="comic book ink drawing style, clean lines, detailed sketch">Comic Ink Drawing</option>
+            </select>
+            <button id="generateBtn" onclick="generateDoodle()">Generate Drawing</button>
+        </div>
+
+        <div class="loader" id="loader">Drawing your idea... Please wait 5-10 seconds...</div>
+
+        <div id="result-area">
+            <img id="generated-img" src="" alt="Generated AI Drawing" />
+            <br>
+            <a id="downloadLink" class="download-btn" href="" download="doodlecraft-art.jpg" target="_blank">Download Image</a>
+        </div>
     </div>
-  </div>
 
-  <footer>
-    <p>&copy; 2026 DoodleCraft. All rights reserved.</p>
-  </footer>
+    <section class="features">
+        <h2>What We Create</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>AI Whiteboard Videos</h3>
+                <p>Engaging hand-drawn style animations crafted with modern AI tools.</p>
+            </div>
+            <div class="card">
+                <h3>Explainer Stories</h3>
+                <p>Simple and clear visual stories for education, business, and social media.</p>
+            </div>
+            <div class="card">
+                <h3>Custom Designs</h3>
+                <p>Unique characters, voiceovers, and smooth transitions tailored for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 DoodleCraft. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function generateDoodle() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            const style = document.getElementById('styleSelect').value;
+            const btn = document.getElementById('generateBtn');
+            const loader = document.getElementById('loader');
+            const resultArea = document.getElementById('result-area');
+            const img = document.getElementById('generated-img');
+            const downloadLink = document.getElementById('downloadLink');
+
+            if (!prompt) {
+                alert("Please type something to draw!");
+                return;
+            }
+
+            btn.disabled = true;
+            loader.style.display = 'block';
+            resultArea.style.display = 'none';
+
+            const fullPrompt = encodeURIComponent(prompt + ", " + style);
+            const randomSeed = Math.floor(Math.random() * 100000);
+            const imageUrl = `https://pollinations.ai{fullPrompt}?width=800&height=600&seed=${randomSeed}&nologo=true`;
+
+            img.onload = function() {
+                loader.style.display = 'none';
+                resultArea.style.display = 'block';
+                btn.disabled = false;
+                downloadLink.href = imageUrl;
+            };
+
+            img.onerror = function() {
+                loader.style.display = 'none';
+                btn.disabled = false;
+                alert("Something went wrong. Please try again!");
+            };
+
+            img.src = imageUrl;
+        }
+    </script>
 
 </body>
 </html>
